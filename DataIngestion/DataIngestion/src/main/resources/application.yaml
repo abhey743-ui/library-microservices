@@ -1,0 +1,55 @@
+spring:
+  mongodb:
+    uri:  mongodb+srv://abhey743_db_user:eO1hGvCJeJVkgXTa@cluster0.yibflne.mongodb.net/Products?retryWrites=true&w=majority
+  application:
+    name: DataIngestion
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.vectorstore.opensearch.autoconfigure.OpenSearchVectorStoreAutoConfiguration
+  datasource:
+    url: jdbc:postgresql://dpg-dcm4ei6gekts738cfqh0-a:5432/memorydb_ql13
+    username: abheysaini
+    password: GMAVAHOsU1qhjUntxOQoDnNztRDMDUxo
+  ai:
+
+    chat:
+      client:
+        enabled: true
+    openai:
+      base-url: https://api.openai.com/v1
+      api-key: AI_API
+      embedding:
+        options:
+          model: text-embedding-3-small
+      chat:
+        model: gpt-5.4-mini
+arconia:
+  dev:
+    services:
+      docling:
+        enabled: false
+
+  docling:
+    base-url: http://localhost:5001
+    connect-timeout: 10s
+    read-timeout: 35m
+    log-requests: false
+    log-responses: false
+permissions:
+  admin:
+    - can insert books
+    - can read book data
+    - can view analysis reports related to books
+    - can delete book entry
+    - can communicate to llm chat model
+
+
+server:
+  port: 8092
+logging:
+  level:
+    com.DataIngestion.DataIngestion: INFO
+
+
+
+

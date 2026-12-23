@@ -1,0 +1,25 @@
+# IntelliJ settings
+.idea/
+
+# Java / Maven build files
+**/target/
+**/build/
+.gradle/
+
+# API keys and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+**/application-secret.yml
+**/application-local.yml
+
+# Private certificates
+*.pem
+*.key
+*.p12
+*.jks
+
+# OS files
+Thumbs.db
+.DS_Store

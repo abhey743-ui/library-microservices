@@ -1,0 +1,174 @@
+cubes:
+
+  - name: books
+    title: Library Books
+    description: Library book catalog and book information.
+    sql_table: public.books
+
+    meta:
+      ai_context: >
+        This cube represents the library's book catalog.
+        Use books.count to calculate the total number of books.
+        Use book_author to analyse books by author.
+        Use book_type to analyse book categories.
+        Use book_condition to analyse physical book conditions.
+
+    measures:
+      - name: count
+        type: count
+        sql: id
+
+    dimensions:
+      - name: book_name
+        sql: book_name
+        type: string
+
+      - name: book_author
+        sql: book_author
+        type: string
+
+      - name: book_title
+        sql: book_title
+        type: string
+
+      - name: book_type
+        sql: book_type
+        type: string
+
+      - name: book_condition
+        sql: book_condition
+        type: string
+
+      - name: book_bar_code
+        sql: book_bar_code
+        type: string
+
+      - name: id
+        sql: id
+        type: number
+        primary_key: true
+
+    joins:
+      - name: bookings
+        relationship: one_to_many
+        sql: "{CUBE.id} = {bookings.book_id}"
+
+
+
+
+
+
+  - name: bookings
+    title: Library Bookings
+    description: Student book borrowing and return records.
+    sql_table: public.booking
+
+    meta:
+      ai_context: >
+        Represents library borrowing transactions.
+        Each booking belongs to a student and references a book.
+        Status indicates whether the book is BORROWED,
+        RETURNED or OVERDUE.
+        Use booking counts to analyse borrowing activity
+        and group by student_id to identify borrowing patterns.
+
+    joins:
+      - name: books
+        relationship: many_to_one
+        sql: "{CUBE.book_id} = {books.id}"
+
+    measures:
+      - name: count
+        type: count
+        sql: id
+
+    dimensions:
+      - name: id
+        sql: id
+        type: number
+        primary_key: true
+
+      - name: student_id
+        sql: student_id
+        type: number
+
+      - name: book_id
+        sql: book_id
+        type: number
+
+      - name: booking_date_time
+        sql: booking_date_time
+        type: time
+
+      - name: returned_date_time
+        sql: returned_date_time
+        type: time
+
+      - name: status
+        sql: status
+        type: string
+
+
+
+
+
+  - name: student_fines
+    title: Student Fines
+    description: Library fines and student payment records.
+    sql_table: public.student_fines
+
+    meta:
+      ai_context: >
+        Represents library fine records associated with students
+        and books.
+        The fine field represents the monetary fine amount.
+        Status identifies whether a fine is PAID or UNPAID.
+        Use total_fine to calculate fine amounts.
+        Group by student_id to analyse student fine balances.
+        Group by reason to analyse fine categories.
+
+    joins:
+      - name: books
+        relationship: many_to_one
+        sql: "{CUBE.book_id} = {books.id}"
+
+    measures:
+      - name: count
+        type: count
+        sql: id
+
+      - name: total_fine
+        type: sum
+        sql: fine
+
+      - name: min
+        type: min
+        sql: fine
+      - name: max
+        type: max
+        sql: fine
+      - name: avg
+        type: avg
+        sql: fine
+
+    dimensions:
+      - name: id
+        sql: id
+        type: number
+        primary_key: true
+
+      - name: student_id
+        sql: student_id
+        type: number
+
+      - name: book_id
+        sql: book_id
+        type: number
+
+      - name: reason
+        sql: reason
+        type: string
+
+      - name: status
+        sql: status
+        type: string

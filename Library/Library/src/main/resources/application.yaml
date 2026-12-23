@@ -1,0 +1,132 @@
+spring:
+  mongodb:
+    uri:  mongodb+srv://abhey743_db_user:eO1hGvCJeJVkgXTa@cluster0.yibflne.mongodb.net/Products?retryWrites=true&w=majority
+  application:
+    name: Library
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.vectorstore.opensearch.autoconfigure.OpenSearchVectorStoreAutoConfiguration
+  datasource:
+    url: jdbc:postgresql://dpg-dcm4ei6gekts738cfqh0-a:5432/memorydb_ql13
+    username: abheysaini
+    password: GMAVAHOsU1qhjUntxOQoDnNztRDMDUxo
+  ai:
+    chat:
+      client:
+        enabled: true
+    mcp:
+      client:
+        enabled: true
+        streamable-http:
+           connections:
+              MyLibrary:
+                url: http://localhost:8090
+                endpoint: /mcp
+#              StudentService:
+#                 url: http://localhost:8070
+#                 endpoint: /mcp
+    openai:
+
+       api-key: AI_API
+       base-url: https://api.openai.com/v1
+       embedding:
+         options:
+           model: text-embedding-3-small
+           dimensions: 1536
+       chat:
+         model: gpt-5.4-mini
+       audio:
+         transcription:
+           options:
+             model: whisper-1
+             response-format: text
+         speech:
+           options:
+             model: tts-1
+             voice: alloy
+             response-format: mp3
+             speed: 1.0
+
+server:
+  port: 8085
+
+logging:
+  level:
+    root: INFO
+    com:
+      MyLibrary:
+        Library:
+          RagPipeline:
+            RagDocRetrival: INFO
+            RagDocPostProcessing: INFO
+            RagNodes: INFO
+            RagTools: INFO
+
+
+
+
+permissions:
+  admin:
+    - can insert books
+    - can read book data
+    - can view analysis reports related to books
+    - can delete book entry
+    - can communicate to llm chat model
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+          - metrics
+          - prometheus
+
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+  metrics:
+    tags:
+      application: library-management-client
+
+  # OpenTelemetry trace sampling
+  tracing:
+    sampling:
+      probability: 1.0
+
+  # OpenTelemetry configuration for Langfuse
+  opentelemetry:
+    resource-attributes:
+      service.name: my-ai-agent-library
+      service.namespace: my-library
+      deployment.environment: local
+
+    tracing:
+      export:
+        otlp:
+          transport: http
+          endpoint: "http://localhost:3010/api/public/otel/v1/traces"
+          headers:
+            Authorization: "Bearer sk-lf-02537af3-c48b-49a2-ac3c-583cab349189"
+            langfuse-project-id: "cmxnsvuly000ip807nw1695o7"
+            x-langfuse-ingestion-version: "4"
+
+  # Disable the separate OTLP metrics exporter.
+  # This does NOT disable distributed tracing.
+  otlp:
+    metrics:
+      export:
+        enabled: false
+cube:
+  url: http://localhost:4000/cubejs-api/v1
+  connect-timeout: 3s
+  read-timeout: 30s
+cohere:
+  api-key: CJAoObtS94x81lpgfthjzGaRD0wNR5zrl05U7MoP
+  rerank-model: rerank-v3.5
+
+tav:
+  api-key: tvly-1lVN24-QtnAGFxzDjbrArG1ipn0m7u3uXeWaGGbtcE5ANO8d5
+
