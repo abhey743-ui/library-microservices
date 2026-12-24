@@ -36,7 +36,6 @@ public class DecisionNode implements NodeAction<GraphAgentState> {
 
     }
     @Override
-
     public Map<String, Object> apply(GraphAgentState graphAgentState) throws Exception {
 
         Optional<List<Message>> chatMessages = graphAgentState.getAllMessage();
@@ -48,6 +47,7 @@ public class DecisionNode implements NodeAction<GraphAgentState> {
         Prompt prompt = Prompt.builder().messages(chatMessages.get()).build();
 
         String query = graphAgentState.getQuery().get();
+
 
         YesNoQuestion injectionQuestion = YesNoQuestion.builder()
                 .text(
@@ -69,7 +69,11 @@ public class DecisionNode implements NodeAction<GraphAgentState> {
                 .question("prompt_injection", injectionQuestion)
                 .build();
 
+
         DecisionResponse rs = decisionModel.call(decisionPrompt);
+
+
+
 
         boolean isInjection = rs
                 .getYesNo("prompt_injection")
