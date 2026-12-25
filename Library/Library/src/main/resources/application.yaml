@@ -9,7 +9,7 @@ spring:
   datasource:
     url: jdbc:postgresql://dpg-dcm4ei6gekts738cfqh0-a:5432/memorydb_ql13
     username: abheysaini
-    password: GMAVAHOsU1qhjUntxOQoDnNztRDMDUxo
+    password: DB_PASSWORD
   ai:
     chat:
       client:
@@ -124,9 +124,9 @@ cube:
   connect-timeout: 3s
   read-timeout: 30s
 cohere:
-  api-key: CJAoObtS94x81lpgfthjzGaRD0wNR5zrl05U7MoP
+  api-key: COHERE_API_KEY
   rerank-model: rerank-v3.5
 
 tav:
-  api-key: tvly-1lVN24-QtnAGFxzDjbrArG1ipn0m7u3uXeWaGGbtcE5ANO8d5
+  api-key: TAV_API_KEY
 

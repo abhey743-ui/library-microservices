@@ -9,7 +9,7 @@ spring:
   datasource:
     url: jdbc:postgresql://dpg-dcm4ei6gekts738cfqh0-a:5432/memorydb_ql13
     username: abheysaini
-    password: GMAVAHOsU1qhjUntxOQoDnNztRDMDUxo
+    password: DB_PASSWORD
   ai:
     chat:
       client:
