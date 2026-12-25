@@ -11,7 +11,6 @@ spring:
     username: abheysaini
     password: GMAVAHOsU1qhjUntxOQoDnNztRDMDUxo
   ai:
-
     chat:
       client:
         enabled: true
