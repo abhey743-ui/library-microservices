@@ -10,6 +10,6 @@ jobs:
           KEY: ${{ secrets.SSH_KEY }}
           HOST: ${{ secrets.HOST }}
         run: |
-          echo "$KEY" > key && chmod 600 key
+          echo "$KEY" | tr -d ' \r\n' | base64 -d > key && chmod 600 key
           ssh -i key -o StrictHostKeyChecking=accept-new root@$HOST \
-            "cd /root/app && git pull && docker compose up -d --build"
+            "cd /root/app && git pull && doppler run -- docker compose up -d --build"
