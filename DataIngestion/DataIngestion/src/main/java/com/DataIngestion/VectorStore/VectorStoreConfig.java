@@ -14,7 +14,8 @@ import org.springframework.stereotype.Component;
 public class VectorStoreConfig {
     @Bean
     public OpenSearchClient openSearchClient() {
-        HttpHost host = new HttpHost("http", "localhost", 9200);
+        HttpHost host = new HttpHost("http",
+                System.getenv().getOrDefault("OPENSEARCH_HOST", "localhost"), 9200);
         var transport = ApacheHttpClient5TransportBuilder.builder(host).build();
         return new OpenSearchClient(transport);
     }
